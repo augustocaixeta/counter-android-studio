@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">MyCounter</string>
+    <string name="title">Contador</string>
+    <string name="initial_value">0</string>
+    <string name="increase">Aumentar</string>
+    <string name="decrease">Diminuir</string>
+    <string name="cd_counter_value">Valor atual do contador: %1$d</string>
 </resources>
