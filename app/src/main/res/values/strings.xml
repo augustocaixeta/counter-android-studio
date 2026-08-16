@@ -4,5 +4,12 @@
     <string name="initial_value">0</string>
     <string name="increase">Aumentar</string>
     <string name="decrease">Diminuir</string>
+    <string name="reset">Resetar</string>
     <string name="cd_counter_value">Valor atual do contador: %1$d</string>
+
+    <string name="reset_dialog_title">Resetar contador?</string>
+    <string name="reset_dialog_message">O valor atual (%1$d) será zerado e não poderá ser recuperado.</string>
+    <string name="reset_dialog_confirm">Zerar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="counter_reset">Contador zerado</string>
 </resources>
