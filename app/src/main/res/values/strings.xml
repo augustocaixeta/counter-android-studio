@@ -5,6 +5,7 @@
     <string name="increase">Aumentar</string>
     <string name="decrease">Diminuir</string>
     <string name="reset">Resetar</string>
+    <string name="saved_hint">O valor fica salvo ao fechar o aplicativo</string>
     <string name="cd_counter_value">Valor atual do contador: %1$d</string>
 
     <string name="reset_dialog_title">Resetar contador?</string>

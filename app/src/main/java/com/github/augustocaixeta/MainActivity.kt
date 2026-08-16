@@ -3,6 +3,7 @@ package com.github.augustocaixeta
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.github.augustocaixeta.databinding.ActivityMainBinding
@@ -12,6 +13,10 @@ import com.google.android.material.snackbar.Snackbar
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+
+    private val preferences by lazy {
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+    }
 
     private var counter = MINIMUM_VALUE
 
@@ -26,6 +31,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        restoreCounter()
         setUpListeners()
         refreshScreen()
     }
@@ -44,6 +50,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun increaseCounter() {
         counter++
+        saveCounter()
         refreshScreen()
     }
 
@@ -53,11 +60,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         counter--
+        saveCounter()
         refreshScreen()
     }
 
     private fun resetCounter() {
         counter = MINIMUM_VALUE
+        saveCounter()
         refreshScreen()
     }
 
@@ -80,7 +89,19 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun restoreCounter() {
+        counter = preferences.getInt(KEY_COUNTER, MINIMUM_VALUE).coerceAtLeast(MINIMUM_VALUE)
+    }
+
+    private fun saveCounter() {
+        preferences.edit {
+            putInt(KEY_COUNTER, counter)
+        }
+    }
+
     private companion object {
+        const val PREFS_NAME = "counter_prefs"
+        const val KEY_COUNTER = "counter"
         const val MINIMUM_VALUE = 0
     }
 }
